@@ -1,0 +1,186 @@
+﻿<Window x:Class="SubscriptionTracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Subscription Tracker"
+        Height="650"
+        Width="1250"
+        MinHeight="450"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel Margin="10">
+
+        <!-- Financial summary -->
+        <Border DockPanel.Dock="Top"
+                Background="#EEEEEE"
+                CornerRadius="5"
+                Padding="15"
+                Margin="0,0,0,10">
+
+            <UniformGrid Columns="4">
+
+                <StackPanel>
+                    <TextBlock Text="Monthly Equivalent"/>
+                    <TextBlock x:Name="MonthlyCostText"
+                               Text="$0.00"
+                               FontSize="26"
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Annual Cost"/>
+                    <TextBlock x:Name="AnnualCostText"
+                               Text="$0.00"
+                               FontSize="26"
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Active Subscriptions"/>
+                    <TextBlock x:Name="ActiveCountText"
+                               Text="0"
+                               FontSize="26"
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Renewal Warnings"/>
+                    <TextBlock x:Name="RenewalCountText"
+                               Text="0"
+                               Foreground="DarkOrange"
+                               FontSize="26"
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+            </UniformGrid>
+        </Border>
+
+        <!-- Toolbar -->
+        <StackPanel DockPanel.Dock="Top"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+
+            <Button x:Name="NewButton"
+                    Content="New"
+                    Width="100"
+                    Height="32"
+                    Margin="0,0,5,0"/>
+
+            <Button x:Name="EditButton"
+                    Content="Edit"
+                    Width="100"
+                    Margin="0,0,5,0"
+                    IsEnabled="False"/>
+
+            <Button x:Name="DeleteButton"
+                    Content="Delete"
+                    Width="100"
+                    Margin="0,0,5,0"
+                    IsEnabled="False"/>
+
+            <Button x:Name="RenewButton"
+                    Content="Mark Renewed"
+                    Width="120"
+                    Margin="0,0,5,0"
+                    IsEnabled="False"/>
+
+            <Button x:Name="RefreshButton"
+                    Content="Refresh"
+                    Width="100"
+                    Margin="0,0,5,0"/>
+
+        </StackPanel>
+
+        <!-- Status bar -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock x:Name="StatusText"
+                       Text="Ready"/>
+        </StatusBar>
+
+        <!-- Subscription register -->
+        <DataGrid x:Name="SubscriptionsGrid"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  AlternatingRowBackground="#F5F5F5"
+                  GridLinesVisibility="Horizontal">
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+
+                        <DataTrigger Binding="{Binding RenewalDue}"
+                                     Value="True">
+                            <Setter Property="Background"
+                                    Value="#FFF0CC"/>
+                            <Setter Property="Foreground"
+                                    Value="DarkRed"/>
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding Status}"
+                                     Value="Canceled">
+                            <Setter Property="Foreground"
+                                    Value="Gray"/>
+                        </DataTrigger>
+
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="Subscription"
+                                    Binding="{Binding Name}"
+                                    Width="*"
+                                    MinWidth="150"/>
+
+                <DataGridTextColumn Header="Category"
+                                    Binding="{Binding Category}"
+                                    Width="110"/>
+
+                <DataGridTextColumn Header="Cost"
+                                    Binding="{Binding Cost, StringFormat=C2}"
+                                    Width="85"/>
+
+                <DataGridTextColumn Header="Cycle"
+                                    Binding="{Binding BillingCycle}"
+                                    Width="90"/>
+
+                <DataGridTextColumn Header="Next Renewal"
+                                    Binding="{Binding NextRenewalDate, StringFormat=MM/dd/yyyy}"
+                                    Width="110"/>
+
+                <DataGridTextColumn Header="Days Left"
+                                    Binding="{Binding DaysUntilRenewal}"
+                                    Width="75"/>
+
+                <DataGridTextColumn Header="Monthly"
+                                    Binding="{Binding MonthlyCost, StringFormat=C2}"
+                                    Width="85"/>
+
+                <DataGridTextColumn Header="Annual"
+                                    Binding="{Binding AnnualCost, StringFormat=C2}"
+                                    Width="85"/>
+
+                <DataGridCheckBoxColumn Header="Auto Renew"
+                                        Binding="{Binding AutoRenew}"
+                                        Width="90"/>
+
+                <DataGridTextColumn Header="Payment"
+                                    Binding="{Binding PaymentMethod}"
+                                    Width="110"/>
+
+                <DataGridTextColumn Header="Status"
+                                    Binding="{Binding Status}"
+                                    Width="85"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </DockPanel>
+
+</Window>

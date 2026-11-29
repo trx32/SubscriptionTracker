@@ -1,0 +1,175 @@
+﻿<Window x:Class="SubscriptionTracker.Dialogs.SubscriptionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Subscription Details"
+        Height="650"
+        Width="550"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="15">
+
+        <!-- Dialog buttons -->
+        <StackPanel DockPanel.Dock="Bottom"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+
+            <Button x:Name="SaveButton"
+                    Content="Save"
+                    Width="100"
+                    Height="32"
+                    Margin="0,0,10,0"
+                    IsDefault="True"/>
+
+            <Button x:Name="CancelButton"
+                    Content="Cancel"
+                    Width="100"
+                    Height="32"
+                    IsCancel="True"/>
+
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="36"/>
+                    <RowDefinition Height="120"/>
+                </Grid.RowDefinitions>
+
+                <!-- Name -->
+                <TextBlock Grid.Row="0"
+                           Text="Subscription Name:"
+                           VerticalAlignment="Center"/>
+
+                <TextBox x:Name="NameTextBox"
+                         Grid.Row="0"
+                         Grid.Column="1"
+                         Margin="0,4"/>
+
+                <!-- Category -->
+                <TextBlock Grid.Row="1"
+                           Text="Category:"
+                           VerticalAlignment="Center"/>
+
+                <ComboBox x:Name="CategoryComboBox"
+                          Grid.Row="1"
+                          Grid.Column="1"
+                          IsEditable="True"
+                          Margin="0,4"/>
+
+                <!-- Cost -->
+                <TextBlock Grid.Row="2"
+                           Text="Cost per Renewal:"
+                           VerticalAlignment="Center"/>
+
+                <TextBox x:Name="CostTextBox"
+                         Grid.Row="2"
+                         Grid.Column="1"
+                         Margin="0,4"/>
+
+                <!-- Billing cycle -->
+                <TextBlock Grid.Row="3"
+                           Text="Billing Cycle:"
+                           VerticalAlignment="Center"/>
+
+                <ComboBox x:Name="BillingCycleComboBox"
+                          Grid.Row="3"
+                          Grid.Column="1"
+                          Margin="0,4"/>
+
+                <!-- Renewal date -->
+                <TextBlock Grid.Row="4"
+                           Text="Next Renewal:"
+                           VerticalAlignment="Center"/>
+
+                <DatePicker x:Name="RenewalDatePicker"
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Margin="0,4"/>
+
+                <!-- Reminder -->
+                <TextBlock Grid.Row="5"
+                           Text="Reminder Days:"
+                           VerticalAlignment="Center"/>
+
+                <TextBox x:Name="ReminderDaysTextBox"
+                         Grid.Row="5"
+                         Grid.Column="1"
+                         Margin="0,4"/>
+
+                <!-- Auto renew -->
+                <TextBlock Grid.Row="6"
+                           Text="Auto Renew:"
+                           VerticalAlignment="Center"/>
+
+                <CheckBox x:Name="AutoRenewCheckBox"
+                          Grid.Row="6"
+                          Grid.Column="1"
+                          VerticalAlignment="Center"/>
+
+                <!-- Payment method -->
+                <TextBlock Grid.Row="7"
+                           Text="Payment Method:"
+                           VerticalAlignment="Center"/>
+
+                <TextBox x:Name="PaymentMethodTextBox"
+                         Grid.Row="7"
+                         Grid.Column="1"
+                         Margin="0,4"/>
+
+                <!-- Website -->
+                <TextBlock Grid.Row="8"
+                           Text="Website:"
+                           VerticalAlignment="Center"/>
+
+                <TextBox x:Name="WebsiteTextBox"
+                         Grid.Row="8"
+                         Grid.Column="1"
+                         Margin="0,4"/>
+
+                <!-- Status -->
+                <TextBlock Grid.Row="9"
+                           Text="Status:"
+                           VerticalAlignment="Center"/>
+
+                <ComboBox x:Name="StatusComboBox"
+                          Grid.Row="9"
+                          Grid.Column="1"
+                          Margin="0,4"/>
+
+                <!-- Notes -->
+                <TextBlock Grid.Row="10"
+                           Text="Notes:"
+                           Margin="0,8,0,0"/>
+
+                <TextBox x:Name="NotesTextBox"
+                         Grid.Row="10"
+                         Grid.Column="1"
+                         Margin="0,4"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"/>
+
+            </Grid>
+
+        </ScrollViewer>
+
+    </DockPanel>
+
+</Window>
