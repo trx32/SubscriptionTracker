@@ -1,5 +1,5 @@
 # SubscriptionTracker
-I freely give this to the world to help keep track of people's  pesky recurring subscriptions....which they might forget about. 
+I freely give this to the world to help keep track of people's  pesky recurring subscriptions....which they might tend to forget about. 
 
 ## Authorship and Copyright
 
