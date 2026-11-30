@@ -15,8 +15,12 @@ This project is contributed to the open-source community to promote better perso
 
 Contributions and improvements are welcome.
 
-Developed by Tony Celsi
+Development Credits
 
-Powered by caffeine, curiosity, and the unofficial Mountain Dew Development Company.
+Conceived, designed, directed and tested by Tony Celsi, with software development assistance from OpenAI's ChatGPT.
 
-No affiliation with Mountain Dew or PepsiCo. Just an enthusiastic consumer of their development fuel.
+This project demonstrates the potential of human–AI collaboration in practical software development.
+
+Powered by curiosity, artificial intelligence, and the unofficial Mountain Dew Development Company.
+
+No affiliation with or endorsement by PepsiCo or OpenAI is implied.
