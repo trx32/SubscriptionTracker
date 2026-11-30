@@ -14,3 +14,9 @@ Pursuant to Section 7(b) of the GPL-3.0 License, the original author attribution
 This project is contributed to the open-source community to promote better personal financial management.
 
 Contributions and improvements are welcome.
+
+Developed by Tony Celsi
+
+Powered by caffeine, curiosity, and the unofficial Mountain Dew Development Company.
+
+No affiliation with Mountain Dew or PepsiCo. Just an enthusiastic consumer of their development fuel.
