@@ -1,4 +1,10 @@
-﻿
+﻿// SubscriptionTracker
+// Copyright (c) 2026 Tony Celsi
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Original Author: Tony Celsi
+// Author attribution requirements: See README.md.
+
 using Microsoft.Data.Sqlite;
 using SubscriptionTracker.Models;
 using System;

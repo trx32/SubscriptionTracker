@@ -1,1 +1,16 @@
 # SubscriptionTracker
+I freely give this to the world to help keep track of people's  pesky recurring subscriptions....which they might forget about. 
+
+## Authorship and Copyright
+
+SubscriptionTracker was originally conceived, designed and developed by Tony Celsi in November 2026, with AI-assisted development.
+
+Copyright © 2026 Tony Celsi.
+
+This software is released under the GNU General Public License v3.0.
+
+Pursuant to Section 7(b) of the GPL-3.0 License, the original author attribution and copyright notice must be preserved in redistributed versions containing the original author's copyrighted material.
+
+This project is contributed to the open-source community to promote better personal financial management.
+
+Contributions and improvements are welcome.
